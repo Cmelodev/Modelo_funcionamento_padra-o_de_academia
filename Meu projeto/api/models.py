@@ -34,7 +34,7 @@ class Plano(models.Model):
         return self.nome
 
 
-class Professor(models.model):
+class Professor(models.Model):
     id_Professor = models.AutoField(primary_key=True)
     cpf = models.CharField(max_length=11, unique=True)
     nome = models.CharField(max_length=50, null=False)
