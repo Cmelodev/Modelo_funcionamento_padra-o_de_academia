@@ -94,3 +94,19 @@ class Exercicio(models.Model):
 
     def __str__(self):
         return self.nome
+
+
+class Pagamento(models.Model):
+    id_Pagamento = models.AutoField(primary_key=True)
+    id_aluno = models.ForeignKey(Aluno, on_delete=models.CASCADE)
+    data_pagamento = models.DateField(auto_now_add=True)
+    data_vencimento = models.DateField(null=False)
+    valor_original = models.DecimalField(max_digits=10, decimal_places=2, null=False)
+    desconto = models.DecimalField(max_digits=10, decimal_places=2, null=True)
+    valor_pago = models.DecimalField(max_digits=10, decimal_places=2, null=False)
+    data_pagamento_real = models.DateField(null=True)
+    status = models.BooleanField(default=True)
+    observacao = models.TextField(null=True)
+
+    def __str__(self):
+        return f'Exercício {self.id_exercicio.nome} na ficha {self.id_ficha.id_Ficha}'
