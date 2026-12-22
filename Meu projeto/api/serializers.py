@@ -2,7 +2,7 @@
 from django.core import serializers
 
 from django.contrib.postgres import serializers
-
+from rest_framework import serializers
 from .models import *
 
 class AlunoSerializer(serializers.ModelSerializer):
