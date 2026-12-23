@@ -1,18 +1,24 @@
 from django.urls import path, include
-from .views import(
-    Gestão_alunos,
-    Gestão_planos,
-    Gestão_matriculas,
-    Gestão_pagamentos,
-    Gestão_fichas_treino,
-    Gestão_exercicios
+from .views import (
+    Gestao_alunos,
+    Gestao_exercicios,
+    Gestao_matriculas,
+    Gestao_planos,
+    Gestao_pagamentos,
+    Gestao_fichas_treino
 )
 
-urlspatterns = [
-    path('alunos/<int:pk>/', Gestão_alunos, name='Gestão_alunos'),
-    path('planos/<int:pk>/', Gestão_planos, name='Gestão_planos'),
-    path('matriculas/<int:pk>/', Gestão_matriculas, name='Gestão_matriculas'),
-    path('pagamentos/<int:pk>/', Gestão_pagamentos, name='Gestão_pagamentos'),
-    path('fichas-treino/<int:pk>/', Gestão_fichas_treino, name='Gestão_fichas_treino'),
-    path('exercicios/<int:pk>/', Gestão_exercicios, name='Gestão_exercicios'),
+
+urlpatterns = [
+    path('alunos/<int:pk>/', Gestao_alunos, name='Gestao_alunos'),
+    path('alunos/', Gestao_alunos, name='Gestao_alunos'),
+    path('planos/<int:pk>/', Gestao_planos, name='Gestao_planos'),
+    path('planos/', Gestao_planos, name='Gestao_planos'),
+    path('matriculas/<int:pk>/', Gestao_matriculas, name='Gestao_matriculas'),
+    path('matriculas/', Gestao_matriculas, name='Gestao_matriculas'),
+    path('pagamentos/<int:pk>/', Gestao_pagamentos, name='Gestao_pagamentos'),
+    path('pagamentos/', Gestao_pagamentos, name='Gestao_pagamentos'),
+    path('fichas-treino/<int:pk>/', Gestao_fichas_treino, name='Gestao_fichas_treino'),
+    path('fichas-treino/', Gestao_fichas_treino, name='Gestao_fichas_treino'),
+    path('exercicios/<int:pk>/', Gestao_exercicios, name='Gestao_exercicios'),
 ]
